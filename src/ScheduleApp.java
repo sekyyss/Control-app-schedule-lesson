@@ -47,6 +47,9 @@ public class ScheduleApp {
                 case "previous":
                     showPreviousLesson();
                     break;
+                case "List Lesson":
+                    showCurrentListLesson();
+                    break;
                 case "exit":
                     System.out.println("До свидания!");
                     return;
@@ -56,6 +59,10 @@ public class ScheduleApp {
             }
             System.out.println();
         }
+    }
+
+    private static void showCurrentListLesson() {
+
     }
 
     static void showCurrentLesson() {
