@@ -1,3 +1,6 @@
+
+
+
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
@@ -30,7 +33,7 @@ public class ScheduleApp {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.println("=== Расписание уроков ===");
-        System.out.println("Команды: now, next, previous, exit");
+        System.out.println("Команды: now, next, previous, 'list lesson', exit");
         System.out.println();
 
         while (true) {
@@ -47,22 +50,33 @@ public class ScheduleApp {
                 case "previous":
                     showPreviousLesson();
                     break;
-                case "List Lesson":
-                    showCurrentListLesson();
+                case "list lesson":
+                    showFullSchedule();
                     break;
                 case "exit":
                     System.out.println("До свидания!");
                     return;
                 default:
-
-                    System.out.println("Неизвестная команда. Доступно: now, next, previous, exit");
+                    System.out.println("""
+                            Неизвестная команда. Доступно: now, next, previous, 'list lesson', exit""");
             }
             System.out.println();
         }
     }
 
-    private static void showCurrentListLesson() {
+    private static void showFullSchedule() {
+        System.out.println("Полное расписание уроков:");
+        System.out.println( "Scheldue Lesson ");
 
+        for (int i = 0; i < SCHEDULE.size(); i++) {
+            Lesson lesson = SCHEDULE.get(i);
+            System.out.printf("%d. %s - %s%n",
+                    i + 1,
+                    lesson.startTime.format(TIME_FORMAT),
+                    lesson.subject
+            );
+        }
+        System.out.println("─────────────────────────");
     }
 
     static void showCurrentLesson() {
@@ -126,11 +140,9 @@ public class ScheduleApp {
     private static Optional<Lesson> findCurrentLesson(LocalTime currentTime) {
         return SCHEDULE.stream()
                 .filter(lesson -> {
-
                     LocalTime endTime = lesson.startTime.plusMinutes(45);
                     return !currentTime.isBefore(lesson.startTime) && currentTime.isBefore(endTime);
                 })
                 .findFirst();
     }
 }
-
